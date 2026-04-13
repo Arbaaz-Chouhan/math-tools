@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0f0c29;
+  --bg2: #1a1545;
+  --card: rgba(255,255,255,0.05);
+  --border: rgba(255,255,255,0.1);
+  --accent1: #f7971e;
+  --accent2: #ffd200;
+  --accent3: #21d4fd;
+  --accent4: #b721ff;
+  --green: #00f5a0;
+  --red: #ff416c;
+  --font-baloo2: 'Baloo 2', cursive;
+  --font-nunito: 'Nunito', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  font-family: var(--font-nunito);
+  color: #fff;
+  min-height: 100vh;
+}
+
+h1, h2, h3, .display { font-family: var(--font-baloo2); }
+
+.glass {
+  background: var(--card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #f7971e, #ffd200);
+  color: #1a1000;
+  font-weight: 700;
+  font-family: var(--font-baloo2);
+  border: none;
+  border-radius: 12px;
+  padding: 12px 28px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 1rem;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(247,151,30,0.4); }
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid #21d4fd;
+  color: #21d4fd;
+  font-weight: 700;
+  font-family: var(--font-baloo2);
+  border-radius: 12px;
+  padding: 10px 24px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.95rem;
+}
+.btn-outline:hover { background: #21d4fd; color: #000; }
+
+input[type="number"], input[type="text"], select {
+  background: rgba(255,255,255,0.08);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  color: #fff;
+  padding: 10px 16px;
+  font-family: var(--font-nunito);
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.2s;
+  width: 100%;
+}
+input:focus, select:focus { border-color: #21d4fd; }
+input::placeholder { color: rgba(255,255,255,0.35); }
+select option { background: #1a1545; }
+
+.table-cell { padding: 10px 16px; border: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 0.95rem; }
+.table-header { background: linear-gradient(135deg, #f7971e, #ffd200); color: #1a1000; font-weight: 800; font-family: var(--font-baloo2); }
+.table-row-even { background: rgba(255,255,255,0.03); }
+.table-row-odd { background: rgba(255,255,255,0.07); }
+
+.correct { color: #00f5a0; }
+.wrong { color: #ff416c; }
+
+@keyframes pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  70% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pop { animation: pop 0.3s ease forwards; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #1a1545; }
+::-webkit-scrollbar-thumb { background: #f7971e; border-radius: 3px; }
